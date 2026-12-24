@@ -331,6 +331,7 @@ h1.neon{
 .modal-box h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2rem,5.6vw,2.8rem);color:#fff;margin:14px 0 4px;text-shadow:0 0 16px rgba(255,120,160,.75),0 0 44px rgba(255,40,90,.45)}
 .modal-box p{line-height:1.85;color:#f0dde4;font-size:.86rem}
 .modal-video{width:100%;max-height:70vh;border-radius:12px;border:1px solid rgba(255,150,180,.3);background:#000;margin:12px 0;display:block}
+.modal-media-error{margin:12px 0;padding:12px;border-radius:10px;background:rgba(255,80,120,.12);border:1px solid rgba(255,120,160,.4);font-size:.78rem;color:#ffd6e0;text-align:center;line-height:1.6}
 .close{
  position:absolute;right:12px;top:10px;border:0;background:rgba(255,255,255,.1);color:#fff;
  border-radius:50%;width:36px;height:36px;font-size:1.15rem;cursor:pointer;z-index:5;
@@ -1471,9 +1472,15 @@ function dayLoop(now){
 
 /* =========================================================
    LES 5 MESSAGES
-   - 1, 2, 3 : inchangés (image Unsplash + texte)
-   - 4 : image d'aperçu Unsplash + vidéo + photo à l'intérieur
-   - 5 : image d'aperçu Unsplash + photo à l'intérieur
+   ---------------------------------------------------------
+   ⚠️ IMPORTANT — Vérifie que ces 4 fichiers existent bien
+   à la racine de ton dépôt GitHub, avec EXACTEMENT ces noms :
+   - video_1.mp4
+   - image0.jpeg
+   - image0.png
+   ⚠️ Si tu as supprimé ces fichiers de ton PC mais qu'ils sont
+   encore sur GitHub, ça marche. S'ils n'y sont plus, mets-les
+   sur GitHub via "uploading an existing file".
    ========================================================= */
 const messages=[
  {
@@ -1686,11 +1693,27 @@ function showGiftContent(index,card){
          '<source src="'+message.video+'" type="video/mp4">'+
          'Ton navigateur ne supporte pas la lecture vidéo.'+
          '</video>';
+   html+='<div class="modal-media-error" id="videoErr_'+index+'" style="display:none">'+
+         '⚠️ Vidéo introuvable. Vérifie que <b>'+message.video+'</b> est bien présent à la racine de ton dépôt GitHub.</div>';
   }
   if(message.photo){
-   html+='<img src="'+message.photo+'" alt="'+message.alt+'">';
+   html+='<img src="'+message.photo+'" alt="'+message.alt+'" id="photo_'+index+'" '+
+         'onerror="this.style.display=\'none\';var e=document.getElementById(\'photoErr_'+index+'\');if(e)e.style.display=\'block\';">';
+   html+='<div class="modal-media-error" id="photoErr_'+index+'" style="display:none">'+
+         '⚠️ Image introuvable. Vérifie que <b>'+message.photo+'</b> est bien présent à la racine de ton dépôt GitHub.</div>';
   }
   modalContent.innerHTML=html;
+
+  // Vérifie si la vidéo se charge bien
+  if(message.video){
+   const v=modalContent.querySelector('video');
+   if(v){
+    v.addEventListener('error',function(){
+     const e=document.getElementById('videoErr_'+index);
+     if(e) e.style.display='block';
+    });
+   }
+  }
  }else{
   modalContent.innerHTML=
    '<img src="'+message.image+'" alt="'+message.alt+'">'+
