@@ -1506,10 +1506,10 @@ const messages=[
   image:"https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85",
   video:"video_1.mp4",
   photo:"image0.jpeg",
-  titre:"Un souvenir en mouvement",
-  court:"Regarde bien…",
+  titre:"Un souvenir en Image",
+  court:"Regarde bien… ou pas, c'est ton probleme",
   alt:"Vidéo et photo souvenir",
-  question:{label:"Qu'est-ce que tu ressens en voyant ça ?",type:"text"}
+  question:{label:"Qu'est-ce que tu ressens en voyant ce site? sois sincere ",type:"text"}
  },
 
  /* MESSAGE 5 : aperçu sur la carte + photo à l'intérieur */
@@ -1518,7 +1518,7 @@ const messages=[
   photo:"image0.png",
   titre:"Ce que je préfère",
   court:"Devine…",
-  alt:"Ce que je préfère",
+  alt:"Un canard",
   question:{label:"Devine ce que je préfère…",type:"text"}
  }
 ];
@@ -1658,12 +1658,12 @@ function openGiftQuestion(index,card){
    correcte:ok?'Oui':'Non'
   });
   if(ok){
-   fb.textContent='✅ Bonne réponse ! Ouverture du message...';
+   fb.textContent='✅ Mensonges...';
    fb.className='feedback success';
    card.classList.add('opened');
    setTimeout(function(){ showGiftContent(index,card); },560);
   }else{
-   fb.textContent='❌ Ce n’est pas la bonne réponse. Réessaie !';
+   fb.textContent='❌ Genre...';
    fb.className='feedback error';
    input.value=''; input.focus();
   }
