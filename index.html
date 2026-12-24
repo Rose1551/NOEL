@@ -37,7 +37,80 @@ body{
 .hidden{display:none !important}
 
 /* =========================================================
-   PAGE 1 : MOT DE PASSE (fin du compte à rebours)
+   PAGE 1 : ATTENTE
+   ========================================================= */
+#waiting-page{
+ position:fixed;inset:0;z-index:1;
+ overflow:hidden;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:flex-end;
+ background:radial-gradient(ellipse 120% 90% at 50% 0%, #123a63 0%, #0a2440 42%, #04101f 100%);
+}
+#scene{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#waiting-page::after{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:140px;
+ background:linear-gradient(to top,rgba(4,16,31,.96),transparent);
+ z-index:1;pointer-events:none;
+}
+.waiting-content{
+ position:relative;z-index:2;text-align:center;
+ padding:0 20px 22px;width:100%;max-width:760px;
+}
+.joyeux{
+ font-family:Georgia,serif;font-weight:600;
+ font-size:clamp(1.3rem,4vw,2.1rem);letter-spacing:.45em;padding-left:.45em;
+ color:#fff;
+ text-shadow:0 0 16px rgba(190,225,255,.95),0 0 42px rgba(120,180,255,.75);
+}
+.noel{
+ font-family:'Great Vibes',cursive;font-weight:400;
+ font-size:clamp(3.6rem,12vw,6.8rem);line-height:1.02;margin:-.06em 0 .02em;
+ color:#fff;
+ text-shadow:0 0 18px rgba(205,232,255,.95),0 0 44px rgba(140,195,255,.8),0 0 95px rgba(90,150,255,.6);
+ animation:noelPulse 3.2s ease-in-out infinite alternate;
+}
+@keyframes noelPulse{
+ from{text-shadow:0 0 14px rgba(205,232,255,.8),0 0 34px rgba(140,195,255,.6),0 0 70px rgba(90,150,255,.45)}
+ to{text-shadow:0 0 22px rgba(225,242,255,1),0 0 55px rgba(150,205,255,.9),0 0 110px rgba(90,150,255,.7)}
+}
+.year{
+ font-size:clamp(.78rem,2vw,1rem);letter-spacing:.38em;padding-left:.38em;
+ color:#dcecff;text-shadow:0 0 14px rgba(150,200,255,.85);margin-bottom:12px;
+}
+.waiting-message{
+ font-size:clamp(.72rem,.95vw,.84rem);color:#d3e6fb;line-height:1.7;
+ max-width:520px;margin:0 auto 14px;text-shadow:0 0 12px rgba(120,180,255,.45);
+}
+.timer{display:flex;justify-content:center;gap:10px;margin:0 auto 14px;flex-wrap:wrap}
+.time-box{
+ min-width:68px;padding:9px 8px;
+ border:1px solid rgba(160,210,255,.4);border-radius:14px;
+ background:rgba(8,28,52,.55);backdrop-filter:blur(8px);
+ box-shadow:0 0 22px rgba(90,160,255,.18), inset 0 0 18px rgba(160,210,255,.08);
+}
+.time-box strong{
+ display:block;font-size:clamp(1.25rem,3.4vw,1.9rem);
+ color:#fff;font-variant-numeric:tabular-nums;
+ text-shadow:0 0 14px rgba(160,210,255,.9);
+}
+.time-box span{
+ font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:#b8d7f5;
+}
+.seal{
+ display:inline-flex;align-items:center;gap:8px;
+ padding:8px 16px;border:1px solid rgba(160,210,255,.4);
+ border-radius:30px;color:#dcecff;font-size:.68rem;letter-spacing:.12em;
+ background:rgba(8,28,52,.45);text-shadow:0 0 10px rgba(130,195,255,.7);
+ margin-bottom:14px;
+}
+.scroll-hint{
+ color:#bfe0ff;font-size:.56rem;letter-spacing:.32em;text-transform:uppercase;
+ text-shadow:0 0 12px rgba(140,200,255,.8);animation:bob 2.2s ease-in-out infinite;
+}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* =========================================================
+   PAGE 2 : MOT DE PASSE
    ========================================================= */
 #gate-page{
  position:fixed;inset:0;z-index:50;
@@ -99,7 +172,7 @@ body{
 }
 
 /* =========================================================
-   PAGE 2 : LE 25
+   PAGE 3 : LE 25
    ========================================================= */
 #day-page{position:relative;z-index:2}
 #snowfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
@@ -325,6 +398,8 @@ h1.neon{
 }
 @media(max-width:520px){
  .gate-input-row{flex-direction:column}
+ .timer{gap:6px}
+ .time-box{min-width:62px;padding:8px 6px}
 }
 @media(max-width:420px){
  .gift img{height:175px}
@@ -340,9 +415,32 @@ h1.neon{
 </audio>
 
 <!-- =========================================================
-     PAGE 1 : MOT DE PASSE (fin du compte à rebours)
+     PAGE 1 : ATTENTE
      ========================================================= -->
-<div id="gate-page">
+<section id="waiting-page">
+ <canvas id="scene"></canvas>
+ <div class="waiting-content">
+  <div class="joyeux">POUR</div>
+  <div class="noel">Maxime</div>
+  <div class="year">OBAM'S</div>
+  <p class="waiting-message">
+   Avant l'ouverture, il ne reste plus que:
+  </p>
+  <div class="timer">
+   <div class="time-box"><strong id="days">00</strong><span>Jours</span></div>
+   <div class="time-box"><strong id="hours">00</strong><span>Heures</span></div>
+   <div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+   <div class="time-box"><strong id="seconds">00</strong><span>Secondes</span></div>
+  </div>
+  <div class="seal">✦ Ouverture le 25 décembre à minuit ✦</div> <br>
+  <div class="scroll-hint"> Découvrir ta surprise ✦</div>
+ </div>
+</section>
+
+<!-- =========================================================
+     PAGE 2 : MOT DE PASSE
+     ========================================================= -->
+<div id="gate-page" class="hidden">
  <div class="gate-card">
   <div class="gate-icon">🔒</div>
   <h2>Un petit secret…</h2>
@@ -359,7 +457,7 @@ h1.neon{
 <div id="burst"></div>
 
 <!-- =========================================================
-     PAGE 2 : LE 25
+     PAGE 3 : LE 25
      ========================================================= -->
 <div id="day-page" class="hidden">
  <canvas id="snowfx"></canvas>
@@ -466,11 +564,13 @@ if(new URLSearchParams(location.search).get('reset') === '1'){
 /* =========================================================
    CONFIGURATION
    ========================================================= */
+const UNLOCK_DATE = new Date(2026, 11, 25, 0, 0, 0).getTime();
 const PASSWORD_NORMALIZED = '24/10/2026';
 const WRONG_PASSWORD_TEXT = 'Tu es sérieux là ?';
 const MUSIC_FILE = 'onaldin_music-a-christmas-magic-soft-euphoria-371238.mp3';
 
 const params = new URLSearchParams(location.search);
+const PREVIEW = params.has('preview') || params.get('day') === '25';
 const SKIP_GATE = params.has('unlocked') || params.get('preview') === 'unlocked';
 
 /* =========================================================
@@ -613,6 +713,203 @@ const BEAM_GREEN=beamSprite(120,255,190);
 const VIGNETTE=vignetteSprite();
 const STAR4=star4Sprite(72);
 
+function makeWaitGlow(core,halo,edge){
+ const s=96, c=cv(s,s), g=c.getContext('2d');
+ const gr=g.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);
+ gr.addColorStop(0,'rgba(255,255,255,1)');
+ gr.addColorStop(.2,core);
+ gr.addColorStop(.55,halo);
+ gr.addColorStop(1,edge);
+ g.fillStyle=gr; g.fillRect(0,0,s,s);
+ return c;
+}
+const W_WHITE=makeWaitGlow('rgba(255,255,255,.95)','rgba(175,220,255,.4)','rgba(110,170,255,0)');
+const W_BLUE =makeWaitGlow('rgba(215,238,255,.9)','rgba(110,175,255,.35)','rgba(80,140,230,0)');
+
+/* =========================================================
+   PAGE ATTENTE : CANVAS SAPIN
+   ========================================================= */
+const waitingPage=document.getElementById('waiting-page');
+const gatePage=document.getElementById('gate-page');
+const dayPage=document.getElementById('day-page');
+const scene=document.getElementById('scene');
+const sctx=scene.getContext('2d');
+
+let SW=0, SH=0;
+let treePts=[], strands=[], swags=[], skySparkles=[];
+let geom={cx:0,topY:0,h:0,baseR:0};
+let sceneRunning=true;
+
+function drawSparkleWait(x,y,r,alpha,rot){
+ sctx.save();
+ sctx.translate(x,y); sctx.rotate(rot);
+ sctx.globalCompositeOperation='lighter';
+ sctx.globalAlpha=alpha*0.85;
+ sctx.drawImage(W_WHITE,-r*1.4,-r*1.4,r*2.8,r*2.8);
+ sctx.globalAlpha=alpha;
+ const k=r*0.16;
+ sctx.beginPath();
+ sctx.moveTo(0,-r*2.4);
+ sctx.quadraticCurveTo(k,-k,r*2.4,0);
+ sctx.quadraticCurveTo(k,k,0,r*2.4);
+ sctx.quadraticCurveTo(-k,k,-r*2.4,0);
+ sctx.quadraticCurveTo(-k,-k,0,-r*2.4);
+ sctx.closePath();
+ sctx.fillStyle='rgba(255,255,255,'+alpha+')';
+ sctx.fill();
+ sctx.restore();
+}
+
+function buildScene(){
+ if(!sceneRunning) return;
+ const rect=waitingPage.getBoundingClientRect();
+ SW=rect.width; SH=rect.height;
+ if(SW<=0||SH<=0) return;
+ const dpr=Math.min(devicePixelRatio||1,1.5);
+ scene.width=Math.round(SW*dpr);
+ scene.height=Math.round(SH*dpr);
+ sctx.setTransform(dpr,0,0,dpr,0,0);
+
+ geom={cx:SW/2,topY:SH*0.08,h:SH*0.40,baseR:Math.min(SW*0.26,SH*0.20)};
+
+ treePts=[];
+ const garlands=3, turns=4.3, n=150;
+ for(let g=0;g<garlands;g++){
+  const phase=g*Math.PI*2/garlands;
+  for(let i=0;i<=n;i++){
+   const t=i/n;
+   const rad=geom.baseR*Math.pow(t,0.95);
+   treePts.push({
+    t:t, ang:phase+t*turns*Math.PI*2, rad:rad,
+    size:7+(1-t)*3+Math.random()*3,
+    tw:Math.random()*Math.PI*2,
+    spr:Math.random()<0.22?W_BLUE:W_WHITE
+   });
+  }
+ }
+
+ const pos=[0.04,0.095,0.155,0.225,0.775,0.845,0.905,0.96];
+ strands=pos.map(function(p){
+  const edgeDist=Math.abs(p-0.5)*2;
+  const len=SH*(0.10+0.30*Math.pow(edgeDist,1.6))+Math.random()*SH*0.04;
+  const beads=[];
+  for(let y=14;y<len;y+=15) beads.push({y:y,tw:Math.random()*6.28,size:6+Math.random()*4});
+  return {x:p*SW,beads:beads,end:len,twE:Math.random()*6.28};
+ });
+
+ swags=[];
+ [[0,1],[1,2],[2,3],[4,5],[5,6],[6,7]].forEach(function(pair){
+  swags.push({
+   x1:strands[pair[0]].x, x2:strands[pair[1]].x,
+   dip:SH*(0.045+Math.random()*0.03), tw:Math.random()*6.28
+  });
+ });
+
+ skySparkles=[];
+ const count=Math.max(12,Math.round(SW/85));
+ for(let i=0;i<count;i++){
+  skySparkles.push({
+   x:Math.random()*SW, y:Math.random()*SH*0.55,
+   r:5+Math.random()*8, tw:Math.random()*6.28, sp:0.6+Math.random()*1.2
+  });
+ }
+}
+
+function drawWaitStar(x,y,r,time){
+ sctx.save();
+ sctx.globalCompositeOperation='lighter';
+ const gs=r*5.2;
+ sctx.drawImage(W_BLUE,x-gs/2,y-gs/2,gs,gs);
+ sctx.drawImage(W_WHITE,x-gs*0.35,y-gs*0.35,gs*0.7,gs*0.7);
+ const wob=Math.sin(time*1.5)*0.12;
+ drawSparkleWait(x,y,r*1.18,1,wob);
+ drawSparkleWait(x,y,r*0.72,0.9,Math.PI/4+wob*0.5);
+ sctx.restore();
+}
+
+function drawScene(time){
+ if(!sceneRunning) return;
+ sctx.clearRect(0,0,SW,SH);
+ sctx.globalCompositeOperation='lighter';
+ const cx=geom.cx, topY=geom.topY, h=geom.h, baseR=geom.baseR;
+ const pulse=0.85+0.15*Math.sin(time*1.2);
+
+ const haloR=Math.max(baseR*1.9,h*0.78);
+ const hg=sctx.createRadialGradient(cx,topY+h*0.55,0,cx,topY+h*0.55,haloR);
+ hg.addColorStop(0,'rgba(150,200,255,'+(0.32*pulse)+')');
+ hg.addColorStop(0.45,'rgba(90,150,230,'+(0.16*pulse)+')');
+ hg.addColorStop(1,'rgba(60,110,200,0)');
+ sctx.fillStyle=hg;
+ sctx.beginPath();
+ sctx.ellipse(cx,topY+h*0.55,haloR,haloR*1.08,0,0,Math.PI*2);
+ sctx.fill();
+
+ swags.forEach(function(s){
+  for(let i=0;i<=12;i++){
+   const u=i/12;
+   const x=s.x1+(s.x2-s.x1)*u;
+   const y=4*s.dip*u*(1-u);
+   const twk=0.7+0.3*Math.sin(time*2.4+s.tw+i*0.7);
+   const size=7*twk;
+   sctx.globalAlpha=0.85*twk;
+   sctx.drawImage(W_WHITE,x-size/2,y-size/2,size,size);
+  }
+ });
+
+ strands.forEach(function(st){
+  st.beads.forEach(function(b,i){
+   const twk=0.65+0.35*Math.sin(time*2.0+b.tw+i*0.4);
+   const size=b.size*twk;
+   sctx.globalAlpha=0.8*twk;
+   sctx.drawImage(W_WHITE,st.x-size/2,b.y-size/2,size,size);
+  });
+  const twk=0.7+0.3*Math.sin(time*1.8+st.twE);
+  drawSparkleWait(st.x,st.end+6,9*twk,0.9*twk,0);
+ });
+
+ skySparkles.forEach(function(s){
+  const twk=0.55+0.45*Math.sin(time*s.sp+s.tw);
+  drawSparkleWait(s.x,s.y,s.r*twk,0.8*twk,0);
+ });
+
+ const rot=time*0.28, tilt=0.26;
+ for(let i=0;i<treePts.length;i++){
+  const p=treePts[i];
+  const a=p.ang+rot;
+  const cosA=Math.cos(a), sinA=Math.sin(a);
+  const x=cx+cosA*p.rad;
+  const y=topY+p.t*h+sinA*p.rad*tilt;
+  const depth=0.42+0.58*(sinA*0.5+0.5);
+  const twk=0.72+0.28*Math.sin(time*2.2+p.tw);
+  const size=p.size*(0.65+0.45*depth)*twk;
+  sctx.globalAlpha=Math.min(1,depth*twk+0.1);
+  sctx.drawImage(p.spr,x-size/2,y-size/2,size,size);
+ }
+
+ const baseY=topY+h;
+ const bg=sctx.createRadialGradient(cx,baseY,0,cx,baseY,baseR*1.7);
+ bg.addColorStop(0,'rgba(160,210,255,0.24)');
+ bg.addColorStop(1,'rgba(80,140,220,0)');
+ sctx.fillStyle=bg;
+ sctx.beginPath();
+ sctx.ellipse(cx,baseY,baseR*1.7,baseR*0.52,0,0,Math.PI*2);
+ sctx.fill();
+
+ const starPulse=0.88+0.12*Math.sin(time*2.6);
+ drawWaitStar(cx,topY,36*starPulse,time);
+
+ sctx.globalAlpha=1;
+ sctx.globalCompositeOperation='source-over';
+}
+
+const wT0=performance.now();
+function sceneLoop(now){
+ const time=(now-wT0)/1000;
+ if(sceneRunning && SW>0) drawScene(time);
+ requestAnimationFrame(sceneLoop);
+}
+requestAnimationFrame(sceneLoop);
+
 /* =========================================================
    MUSIQUE
    ========================================================= */
@@ -675,11 +972,26 @@ playBtn.addEventListener('click',async function(){
 });
 
 /* =========================================================
-   FLUX MOT DE PASSE -> PAGE 25
+   FLUX ATTENTE -> MOT DE PASSE -> PAGE 25
    ========================================================= */
-const gatePage=document.getElementById('gate-page');
-const dayPage=document.getElementById('day-page');
+let dayFlowStarted=false;
 let dayStarted=false;
+
+function enterDayFlow(){
+ if(dayFlowStarted) return;
+ dayFlowStarted=true;
+ waitingPage.classList.add('hidden');
+ sceneRunning=false;
+ if(SKIP_GATE){
+  showDay();
+ }else{
+  gatePage.classList.remove('hidden');
+  setTimeout(function(){
+   const inp=document.getElementById('gate-input');
+   if(inp) inp.focus();
+  },250);
+ }
+}
 
 function normalizeDate(v){
  return v.trim().toLowerCase().replace(/[\s\-.]/g,'/');
@@ -748,6 +1060,17 @@ function triggerReveal(){
   burst.innerHTML='';
   showDay();
  },720);
+}
+
+/* Compte à rebours */
+function updateTimer(){
+ if(PREVIEW){ enterDayFlow(); return; }
+ const left=UNLOCK_DATE-Date.now();
+ if(left<=0){ enterDayFlow(); return; }
+ document.getElementById('days').textContent    = String(Math.floor(left/86400000)).padStart(2,'0');
+ document.getElementById('hours').textContent   = String(Math.floor(left%86400000/3600000)).padStart(2,'0');
+ document.getElementById('minutes').textContent = String(Math.floor(left%3600000/60000)).padStart(2,'0');
+ document.getElementById('seconds').textContent = String(Math.floor(left%60000/1000)).padStart(2,'0');
 }
 
 /* =========================================================
@@ -1148,7 +1471,6 @@ function dayLoop(now){
 
 /* =========================================================
    LES 5 MESSAGES
-   ---------------------------------------------------------
    - 1, 2, 3 : inchangés (image Unsplash + texte)
    - 4 : image d'aperçu Unsplash + vidéo + photo à l'intérieur
    - 5 : image d'aperçu Unsplash + photo à l'intérieur
@@ -1179,12 +1501,10 @@ const messages=[
   question:{label:"Est-ce que tu m’aimes ? (oui / non)",type:"yesno"}
  },
 
- /* =========================================================
-     MESSAGE 4 : aperçu sur la carte + vidéo/photo à l'intérieur
-     ========================================================= */
+ /* MESSAGE 4 : aperçu sur la carte + vidéo/photo à l'intérieur */
  {
   image:"https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85",
-  video:"Vidéo_1.mp4",
+  video:"video_1.mp4",
   photo:"image1.jpeg",
   titre:"Un souvenir en mouvement",
   court:"Regarde bien…",
@@ -1192,9 +1512,7 @@ const messages=[
   question:{label:"Qu'est-ce que tu ressens en voyant ça ?",type:"text"}
  },
 
- /* =========================================================
-     MESSAGE 5 : aperçu sur la carte + photo à l'intérieur
-     ========================================================= */
+ /* MESSAGE 5 : aperçu sur la carte + photo à l'intérieur */
  {
   image:"https://images.unsplash.com/photo-1502635385003-ee1e6a1a742d?auto=format&fit=crop&w=900&q=85",
   photo:"image0.png",
@@ -1354,11 +1672,6 @@ function openGiftQuestion(index,card){
  input.addEventListener('keydown',function(e){ if(e.key==='Enter') check(); });
 }
 
-/* =========================================================
-   CONTENU APRÈS OUVERTURE
-   - Message classique : image + titre + texte
-   - Message média    : titre + vidéo/photo (pas de texte)
-   ========================================================= */
 function showGiftContent(index,card){
  const message=messages[index];
  modalState={type:'giftContent',giftIndex:index};
@@ -1562,6 +1875,7 @@ addEventListener('resize',function(){
  clearTimeout(rzT);
  rzT=setTimeout(function(){
   W=innerWidth; H=innerHeight;
+  if(sceneRunning) buildScene();
   if(dayStarted){ resizeSnow(); resizeHero(); }
  },150);
 });
@@ -1570,13 +1884,18 @@ addEventListener('resize',function(){
    INITIALISATION
    ========================================================= */
 if(SKIP_GATE){
- gatePage.classList.add('hidden');
+ waitingPage.classList.add('hidden');
+ sceneRunning=false;
  showDay();
+}else if(PREVIEW){
+ waitingPage.classList.add('hidden');
+ sceneRunning=false;
+ gatePage.classList.remove('hidden');
+ setTimeout(function(){ const inp=document.getElementById('gate-input'); if(inp) inp.focus(); },250);
 }else{
- setTimeout(function(){
-  const inp=document.getElementById('gate-input');
-  if(inp) inp.focus();
- },250);
+ buildScene();
+ updateTimer();
+ setInterval(updateTimer,1000);
 }
 
 window.resetAll=function(){
@@ -1598,4 +1917,4 @@ window.forcePlayMusic=tryPlayMusic;
 })();
 </script>
 </body>
-</html> `
+</html>
